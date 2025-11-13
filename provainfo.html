@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Final de Informática - 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: 
+                linear-gradient(rgba(76, 175, 80, 0.8), rgba(76, 175, 80, 0.8)),
+                url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .info-field {
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .info-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .info-field input {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .teacher {
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .school {
+            margin-top: 5px;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        .instructions {
+            background-color: #f1f8e9;
+            padding: 15px 25px;
+            border-bottom: 1px solid #c5e1a5;
+        }
+        
+        .instructions p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .instructions ul {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+        
+        .test-content {
+            padding: 25px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            border: 1px solid #e8f5e8;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f9fdf9;
+        }
+        
+        .section-header {
+            background: linear-gradient(to right, #66BB6A, #81C784);
+            color: white;
+            padding: 15px 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .questions {
+            padding: 20px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #dcedc8;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: #2E7D32;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: white;
+        }
+        
+        .option:hover {
+            background-color: #e8f5e8;
+            border-color: #66BB6A;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background-color: #e8f5e8;
+            border-color: #4CAF50;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+        }
+        
+        .option input {
+            margin-right: 10px;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f1f8e9;
+            border-top: 1px solid #c5e1a5;
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            background: linear-gradient(to right, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 3px solid #4CAF50;
+        }
+        
+        .result-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2E7D32;
+        }
+        
+        .student-result-info {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .score {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #4CAF50;
+        }
+        
+        .perfect-score {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .message {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #555;
+        }
+        
+        .send-btn {
+            background: linear-gradient(to right, #4CAF50, #66BB6A);
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .send-btn:hover {
+            background: linear-gradient(to right, #45a049, #5cb860);
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+        
+        .required {
+            color: #ffeb3b;
+        }
+        
+        .success-message {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+            background-color: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .container {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Avaliação Final de Informática - 2025</h1>
+            <p class="subtitle">Microsoft Office - Word, Excel e PowerPoint</p>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <label for="student-name">Nome do Aluno: <span class="required">*</span></label>
+                    <input type="text" id="student-name" placeholder="Digite seu nome completo">
+                </div>
+                <div class="info-field">
+                    <label for="student-grade">Série/Turma: <span class="required">*</span></label>
+                    <input type="text" id="student-grade" placeholder="Ex: 7º Ano A">
+                </div>
+            </div>
+            
+            <div class="teacher">
+                Professor: <strong>William Brito</strong>
+            </div>
+            <div class="school">
+                Escola Municipal Barão do Rio Branco - São Domingos das Dores - MG
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Instruções:</strong></p>
+            <ul>
+                <li>A prova contém 8 questões, valendo 1 ponto cada</li>
+                <li>Selecione a resposta correta para cada pergunta</li>
+                <li>Preencha seu nome e série antes de iniciar</li>
+                <li>Clique em "Finalizar Prova" para ver seu resultado</li>
+                <li>Boa sorte!</li>
+            </ul>
+        </div>
+        
+        <div class="test-content">
+            <div class="section">
+                <div class="section-header">
+                    <i>📝</i> Microsoft Word
+                </div>
+                <div class="questions">
+                    <div class="question">
+                        <div class="question-text">1. Para aplicar formatação em negrito a um texto no Word, qual atalho de teclado devemos usar?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q1" value="a"> Ctrl + I</label>
+                            <label class="option"><input type="radio" name="q1" value="b"> Ctrl + N</label>
+                            <label class="option"><input type="radio" name="q1" value="c"> Ctrl + B</label>
+                            <label class="option"><input type="radio" name="q1" value="d"> Ctrl + U</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. Quando uma palavra aparece sublinhada em vermelho no Word, o que isso significa?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q2" value="a"> A palavra está com erro de digitação</label>
+                            <label class="option"><input type="radio" name="q2" value="b"> A palavra está em outro idioma</label>
+                            <label class="option"><input type="radio" name="q2" value="c"> A palavra está com formatação especial</label>
+                            <label class="option"><input type="radio" name="q2" value="d"> A palavra é um link para internet</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">3. Para salvar um documento na pasta "Documentos" com o nome "Trabalho_Escolar", qual sequência de passos é correta?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q3" value="a"> Arquivo > Imprimir > Documentos > Digitar nome</label>
+                            <label class="option"><input type="radio" name="q3" value="b"> Arquivo > Salvar como > Documentos > Digitar "Trabalho_Escolar" > Salvar</label>
+                            <label class="option"><input type="radio" name="q3" value="c"> Inserir > Salvar > Documentos > Nomear arquivo</label>
+                            <label class="option"><input type="radio" name="q3" value="d"> Página Inicial > Salvar > Meus Documentos > Nome do arquivo</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-header">
+                    <i>📊</i> Microsoft Excel
+                </div>
+                <div class="questions">
+                    <div class="question">
+                        <div class="question-text">4. No Excel, qual símbolo deve ser usado para iniciar uma fórmula?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q4" value="a"> =</label>
+                            <label class="option"><input type="radio" name="q4" value="b"> +</label>
+                            <label class="option"><input type="radio" name="q4" value="c"> #</label>
+                            <label class="option"><input type="radio" name="q4" value="d"> $</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">5. Para calcular a média dos valores das células A1 até A10, qual fórmula devemos usar?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q5" value="a"> =SOMA(A1:A10)</label>
+                            <label class="option"><input type="radio" name="q5" value="b"> =MÉDIA(A1:A10)</label>
+                            <label class="option"><input type="radio" name="q5" value="c"> =CONTAR(A1:A10)</label>
+                            <label class="option"><input type="radio" name="q5" value="d"> =MAIOR(A1:A10)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">6. Como podemos adicionar bordas a uma célula no Excel?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q6" value="a"> Página Inicial > grupo Fonte > Bordas</label>
+                            <label class="option"><input type="radio" name="q6" value="b"> Inserir > Formas > Linha</label>
+                            <label class="option"><input type="radio" name="q6" value="c"> Dados > Filtro > Bordas</label>
+                            <label class="option"><input type="radio" name="q6" value="d"> Fórmulas > Definir Nome > Borda</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-header">
+                    <i>📽️</i> Microsoft PowerPoint
+                </div>
+                <div class="questions">
+                    <div class="question">
+                        <div class="question-text">7. Para iniciar a apresentação de slides no PowerPoint a partir do primeiro slide, qual tecla devemos pressionar?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q7" value="a"> F1</label>
+                            <label class="option"><input type="radio" name="q7" value="b"> F5</label>
+                            <label class="option"><input type="radio" name="q7" value="c"> F7</label>
+                            <label class="option"><input type="radio" name="q7" value="d"> F12</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">8. Onde encontramos as opções para adicionar animações a um objeto no PowerPoint?</div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="q8" value="a"> Guia Inserir > Animações</label>
+                            <label class="option"><input type="radio" name="q8" value="b"> Guia Animação > Adicionar Animação</label>
+                            <label class="option"><input type="radio" name="q8" value="c"> Guia Design > Efeitos de Transição</label>
+                            <label class="option"><input type="radio" name="q8" value="d"> Guia Exibição > Modo de Apresentação</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button id="submit-btn">Finalizar Prova</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <h2 class="result-title">Resultado da Avaliação</h2>
+            
+            <div class="student-result-info">
+                <p><strong>Aluno:</strong> <span id="result-name">-</span></p>
+                <p><strong>Série/Turma:</strong> <span id="result-grade">-</span></p>
+                <p><strong>Professor:</strong> William Brito</p>
+                <p><strong>Escola:</strong> Escola Municipal Barão do Rio Branco - São Domingos das Dores - MG</p>
+                <p><strong>Pontuação:</strong> <span id="result-score">0/8</span></p>
+            </div>
+            
+            <div class="score" id="score-display">0/8</div>
+            <p class="message" id="result-message"></p>
+            
+            <div class="success-message" id="success-message">
+                ✅ Resultado enviado com sucesso para o professor!
+            </div>
+            
+            <button class="send-btn" id="send-btn">Enviar ao Professor</button>
+        </div>
+    </div>
+
+    <form id="email-form" action="https://formspree.io/f/mrbrbyrr" method="POST" style="display: none;">
+        <input type="hidden" name="aluno" id="form-name">
+        <input type="hidden" name="serie" id="form-grade">
+        <input type="hidden" name="pontuacao" id="form-score">
+        <input type="hidden" name="resultado" id="form-result">
+        <input type="hidden" name="data" id="form-date">
+        <input type="hidden" name="escola" value="Escola Municipal Barão do Rio Branco - São Domingos das Dores - MG">
+    </form>
+
+    <script>
+        const correctAnswers = {
+            q1: 'b', q2: 'a', q3: 'b', q4: 'a',
+            q5: 'b', q6: 'a', q7: 'b', q8: 'b'
+        };
+        
+        const submitBtn = document.getElementById('submit-btn');
+        const resultModal = document.getElementById('result-modal');
+        const scoreDisplay = document.getElementById('score-display');
+        const resultScore = document.getElementById('result-score');
+        const resultMessage = document.getElementById('result-message');
+        const sendBtn = document.getElementById('send-btn');
+        const resultName = document.getElementById('result-name');
+        const resultGrade = document.getElementById('result-grade');
+        const studentNameInput = document.getElementById('student-name');
+        const studentGradeInput = document.getElementById('student-grade');
+        const successMessage = document.getElementById('success-message');
+        const emailForm = document.getElementById('email-form');
+        const formName = document.getElementById('form-name');
+        const formGrade = document.getElementById('form-grade');
+        const formScore = document.getElementById('form-score');
+        const formResult = document.getElementById('form-result');
+        const formDate = document.getElementById('form-date');
+        
+        let currentScore = 0;
+        let studentAnswers = {};
+        
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                const questionName = radio.getAttribute('name');
+                radio.checked = true;
+                studentAnswers[questionName] = radio.value;
+                
+                const question = this.closest('.question');
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+            });
+        });
+        
+        submitBtn.addEventListener('click', function() {
+            if (!studentNameInput.value.trim() || !studentGradeInput.value.trim()) {
+                alert('Por favor, preencha seu nome e série antes de finalizar a prova!');
+                return;
+            }
+            
+            let allAnswered = true;
+            for (let i = 1; i <= 8; i++) {
+                if (!studentAnswers[`q${i}`]) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+            
+            if (!allAnswered) {
+                alert('Por favor, responda todas as questões antes de finalizar a prova!');
+                return;
+            }
+            
+            currentScore = 0;
+            for (let i = 1; i <= 8; i++) {
+                const questionName = `q${i}`;
+                if (studentAnswers[questionName] === correctAnswers[questionName]) {
+                    currentScore++;
+                }
+            }
+            
+            resultName.textContent = studentNameInput.value;
+            resultGrade.textContent = studentGradeInput.value;
+            scoreDisplay.textContent = `${currentScore}/8`;
+            resultScore.textContent = `${currentScore}/8`;
+            
+            if (currentScore === 8) {
+                scoreDisplay.classList.add('perfect-score');
+                resultMessage.textContent = 'Parabéns! Você acertou todas as questões! Você domina os conceitos básicos do Microsoft Office.';
+                createFireworks();
+            } else if (currentScore >= 6) {
+                resultMessage.textContent = 'Muito bom! Você tem um bom conhecimento dos conceitos básicos do Microsoft Office.';
+            } else if (currentScore >= 4) {
+                resultMessage.textContent = 'Resultado regular. Revise os conceitos básicos do Microsoft Office para melhorar seu desempenho.';
+            } else {
+                resultMessage.textContent = 'Você precisa estudar mais os conceitos básicos do Microsoft Office. Continue praticando!';
+            }
+            
+            successMessage.style.display = 'none';
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Enviar ao Professor';
+            sendBtn.style.background = 'linear-gradient(to right, #4CAF50, #66BB6A)';
+            
+            resultModal.style.display = 'flex';
+        });
+        
+        sendBtn.addEventListener('click', function() {
+            formName.value = studentNameInput.value;
+            formGrade.value = studentGradeInput.value;
+            formScore.value = `${currentScore}/8`;
+            formResult.value = getResultMessage(currentScore);
+            formDate.value = new Date().toLocaleString('pt-BR');
+            
+            emailForm.submit();
+            
+            successMessage.style.display = 'block';
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Enviado ✓';
+            sendBtn.style.background = 'linear-gradient(to right, #A5D6A7, #C8E6C9)';
+            
+            setTimeout(() => {
+                resultModal.style.display = 'none';
+                scoreDisplay.classList.remove('perfect-score');
+            }, 3000);
+        });
+        
+        function getResultMessage(score) {
+            if (score === 8) return 'Excelente - Domina os conceitos básicos';
+            if (score >= 6) return 'Bom - Conhecimento satisfatório';
+            if (score >= 4) return 'Regular - Precisa revisar conceitos';
+            return 'Insuficiente - Necessita de mais estudo';
+        }
+        
+        function createFireworks() {
+            const modalContent = document.querySelector('.modal-content');
+            const colors = ['#4CAF50', '#66BB6A', '#81C784', '#A5D6A7', '#C8E6C9', '#FFD700', '#FFFFFF'];
+            
+            for (let i = 0; i < 100; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                firework.style.left = `${posX}%`;
+                firework.style.top = `${posY}%`;
+                firework.style.backgroundColor = color;
+                firework.style.setProperty('--tx', `${tx}px`);
+                firework.style.setProperty('--ty', `${ty}px`);
+                firework.style.animation = `explode ${0.5 + Math.random() * 0.5}s forwards`;
+                
+                modalContent.appendChild(firework);
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
